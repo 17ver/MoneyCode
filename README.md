@@ -4,7 +4,7 @@
 ## 💱 ห้องเรียนค่าเงิน 5 สกุลหลัก
 ดูการขึ้นลงของ **USD · EUR · JPY · GBP · CNY** เทียบเงินบาท
 
-**เปิดใช้งาน:** https://nuttaponverja.github.io/MoneyCode/ (หลังเปิด GitHub Pages) · คอร์ส 30 วัน: https://nuttaponverja.github.io/MoneyCode/course.html
+**เปิดใช้งาน:** https://17ver.github.io/moneycode/ (หลังเปิด GitHub Pages) · คอร์ส 30 วัน: https://17ver.github.io/moneycode/course.html
 หรือดาวน์โหลด `index.html` แล้วเปิดในเบราว์เซอร์ (ต้องต่ออินเทอร์เน็ต)
 
 ### มีอะไรบ้าง
