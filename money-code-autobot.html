@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พอร์ตจำลอง · money-code-autobot</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--ink:#1c2230;--muted:#566377;--line:#dce1e9;--accent:#2f5bea}
+@media(prefers-color-scheme:dark){:root{--bg:#11141a;--card:#1a1f29;--ink:#e8ebf1;--muted:#a8b2c6;--line:#363e4e;--accent:#8ca7ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px 16px 50px}
+a{color:var(--accent)}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:.45em 0 .15em}
+h2{font-size:1.15rem;margin:0 0 .5em}p{margin:.4em 0 1em}.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.fields,.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px}
+label{display:grid;gap:4px;font-size:.9rem}input,select,button{font:inherit;color:inherit}
+input,select{min-width:0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px}
+button{background:#2f5bea;color:white;border:0;border-radius:7px;padding:9px 14px;cursor:pointer}
+button:disabled{opacity:.7;cursor:wait}.metrics div{padding:8px 12px;border-left:2px solid var(--line)}
+.metrics dt{font-size:.9rem;color:var(--muted)}.metrics dd{font-size:1.2rem;margin:2px 0;font-weight:700;font-variant-numeric:tabular-nums}
+figure{margin:0}canvas{display:block;width:100%;height:255px}figcaption{font-size:.88rem;color:var(--muted)}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px}
+.tables .card{margin:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.88rem}
+summary{cursor:pointer;font-weight:650}.compact{font-size:.9rem}.actions{margin-top:12px}
+#status{margin:.6em 0 0;min-height:1.6em} [hidden]{display:none!important}
+</style>
+<script type="module" src="money-code-autobot.mjs"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="MoneyCode"><a href="index.html">ห้องเรียนค่าเงิน</a> · <a href="course.html">คอร์ส 45 วัน</a></nav>
+  <h1>money-code-autobot</h1>
+  <p class="muted">ทดลองถือเงินต่างประเทศในพอร์ตจำลอง แล้วเทียบกับการถือเงินบาท</p>
+  <form id="settings" class="card" aria-label="ตั้งค่าพอร์ตจำลอง">
+    <div class="fields">
+      <label>คู่สกุลเงิน<select id="currency"><option value="USD">USD/THB</option><option value="EUR">EUR/THB</option><option value="JPY">JPY/THB</option><option value="GBP">GBP/THB</option><option value="CNY">CNY/THB</option></select></label>
+      <label>วันเริ่มจำลอง<input id="start" type="date" min="2000-01-01" value="2022-01-01" required></label>
+      <label>ทุนเริ่มต้น (บาท)<input id="capital" type="number" min="1" max="1000000000" value="100000" required></label>
+      <label>สัดส่วนเงินต่อการซื้อ (%)<input id="allocation" type="number" min="1" max="100" value="25" required></label>
+      <label>ต้นทุนต่อขา (%)<input id="cost" type="number" min="0" max="10" step="0.01" value="0.20" required></label>
+    </div>
+    <div class="actions"><button id="run" type="submit">อัปเดตและรันพอร์ตจำลอง</button></div>
+    <p id="status" role="status" aria-live="polite">กำลังเตรียมข้อมูลราคา</p>
+  </form>
+  <div id="results" hidden>
+    <section class="card" aria-labelledby="overview">
+      <h2 id="overview">ผลการจำลอง <span id="pair"></span></h2>
+      <p id="range" class="muted compact"></p>
+      <dl class="metrics">
+        <div><dt>มูลค่าพอร์ตสุทธิ</dt><dd id="value"></dd></div>
+        <div><dt>กำไร/ขาดทุนเทียบเงินสด</dt><dd id="profit"></dd></div>
+        <div><dt>เทียบกลยุทธ์ MA20 คงที่</dt><dd id="fixed"></dd></div>
+        <div><dt>ลดลงจากจุดสูงสุดมากสุด</dt><dd id="drawdown"></dd></div>
+        <div><dt>ต้นทุนรายการที่เกิดขึ้น</dt><dd id="fees"></dd></div>
+      </dl>
+      <figure><canvas id="chart" role="img" aria-label="กราฟเปรียบเทียบมูลค่าพอร์ตจำลองกับการถือเงินบาท"></canvas>
+        <figcaption>เส้นทึบคือพอร์ตจำลอง เส้นประคือถือเงินบาทโดยไม่คิดดอกเบี้ย มูลค่าพอร์ตหักต้นทุนสมมติหากขายเงินต่างประเทศที่ยังถืออยู่</figcaption></figure>
+      <p id="position" class="compact muted"></p>
+    </section>
+    <div class="tables">
+      <section class="card">
+        <h2>คะแนนกลยุทธ์รอบล่าสุด</h2>
+        <p id="review" class="muted compact"></p>
+        <div class="scroll"><table><thead><tr><th scope="col">กลยุทธ์</th><th scope="col">คะแนน</th><th scope="col">สถานะ</th></tr></thead><tbody id="ranking"></tbody></table></div>
+        <details class="compact"><summary>การทบทวน 8 รอบล่าสุด</summary><div class="scroll"><table aria-label="การทบทวน 8 รอบล่าสุด"><thead><tr><th scope="col">วันเริ่มใช้</th><th scope="col">ใช้ข้อมูลถึง</th><th scope="col">กลยุทธ์</th></tr></thead><tbody id="decisions"></tbody></table></div></details>
+      </section>
+      <section class="card">
+        <h2>รายการซื้อขายจำลองล่าสุด</h2>
+        <p id="tradeCount" class="muted compact"></p>
+        <div class="scroll"><table><thead><tr><th scope="col">วันที่</th><th scope="col">รายการ</th><th scope="col">เรทอ้างอิง</th><th scope="col">ต้นทุน (บาท)</th></tr></thead><tbody id="trades"></tbody></table></div>
+      </section>
+    </div>
+  </div>
+  <details class="card">
+    <summary>โปรแกรมเลือกกลยุทธ์อย่างไร</summary>
+    <p>ทุก 21 วันที่มีราคา โปรแกรมให้คะแนนการถือบาท เส้นค่าเฉลี่ย 20 และ 50 วัน และโมเมนตัม 20 วัน จากผลตอบแทนสุทธิย้อนหลัง 126 จุดราคา หักครึ่งหนึ่งของการลดลงสูงสุดในช่วงนั้น แล้วใช้กลยุทธ์ที่ได้คะแนนสูงสุดในรอบถัดไป</p>
+    <p>สัญญาณอิงเรทของวันก่อนหน้า รายการจำลองใช้เรทอ้างอิงถัดไป โปรแกรมโหลดข้อมูลล่าสุดเมื่อเปิดหน้า หรือเมื่อกดอัปเดต และคำนวณใหม่ตามลำดับเวลา ตัวเลขเทียบ MA20 คือผลต่างจากการใช้เส้นเฉลี่ย 20 วันอย่างเดียว ด้วยทุนและต้นทุนชุดเดียวกัน</p>
+    <p class="compact muted">เรทอ้างอิงรายวันจาก ECB ผ่าน <a href="https://frankfurter.dev/">Frankfurter</a> ใช้เรียนรู้ผลของค่าเงิน พอร์ตนี้ใช้เงินสมมติและไม่ส่งคำสั่งไปยังโบรกเกอร์</p>
+  </details>
+</main>
+</body>
+</html>
