@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forex จำลอง · money-code-autobot</title>
+<script type="module" src="money-code-forex.mjs"></script>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--ink:#1c2230;--muted:#566377;--line:#dce1e9;--accent:#2f5bea}
+@media(prefers-color-scheme:dark){:root{--bg:#11141a;--card:#1a1f29;--ink:#e8ebf1;--muted:#a8b2c6;--line:#363e4e;--accent:#8ca7ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:24px 16px 50px}a{color:var(--accent)}
+h1{font-size:clamp(1.6rem,4vw,2.35rem);margin:.5em 0 .1em}h2{font-size:1.15rem;margin:0 0 .45em}p{margin:.4em 0 .9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.muted{color:var(--muted)}.compact{font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+.metrics div{border-left:2px solid var(--line);padding:5px 12px}.metrics dt{color:var(--muted);font-size:.88rem}
+.metrics dd{margin:3px 0;font-size:1.17rem;font-weight:700;font-variant-numeric:tabular-nums}
+label{display:grid;gap:4px;font-size:.9rem}input,select,button{font:inherit;color:inherit}
+input,select{min-width:0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px}
+button{background:#2f5bea;color:#fff;border:0;border-radius:7px;padding:9px 14px;margin-top:12px;cursor:pointer}
+button:disabled{opacity:.7;cursor:wait}figure{margin:0}canvas{display:block;width:100%;height:255px}figcaption{font-size:.88rem;color:var(--muted)}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}.tables .card{margin:0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:.88rem}
+summary{cursor:pointer;font-weight:650}#status{margin:.6em 0 0;min-height:1.6em}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="MoneyCode"><a href="index.html">ห้องเรียนค่าเงิน</a> · <a href="money-code-autobot.html">พอร์ตถือค่าเงิน</a></nav>
+  <h1>Forex จำลอง</h1>
+  <p class="muted">ทดลอง Long และ Short ในคู่เงินหลักด้วยเงินสมมติ แล้วดูว่าเลเวอเรจและต้นทุนเปลี่ยนผลอย่างไร</p>
+  <form id="controls" class="card" aria-label="ตั้งค่าการจำลอง Forex">
+    <div class="grid">
+      <label>คู่เงิน<select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option></select></label>
+      <label>กลยุทธ์<select id="mode"><option value="adaptive">ปรับตามผลย้อนหลัง</option><option value="cdc">CDC แบบพื้นฐาน</option><option value="ma20">MA20</option><option value="cash">ถือเงินบาท</option></select></label>
+      <label>วันเริ่มจำลอง<input id="start" type="date" min="2001-01-01" value="2022-01-01" required></label>
+      <label>ทุนเริ่มต้น (บาท)<input id="capital" type="number" min="1" max="100000000" value="100000" required></label>
+      <label>เลเวอเรจ<select id="leverage"><option value="1">1 เท่า</option><option value="2" selected>2 เท่า</option><option value="5">5 เท่า</option><option value="10">10 เท่า</option></select></label>
+      <label>เงินค้ำต่อสถานะ (% ของพอร์ต)<input id="marginFraction" type="number" min="1" max="100" value="25" required></label>
+      <label>Spread เต็ม (pips)<input id="spreadPips" type="number" min="0" max="100" step="0.1" value="2" required></label>
+      <label>ต้นทุนถือข้ามวัน (% ของขนาดสถานะต่อวัน)<input id="fundingRate" type="number" min="0" max="1" step="0.001" value="0" required></label>
+    </div>
+    <button id="run">รันพอร์ต Forex จำลอง</button>
+    <p id="status" role="status" aria-live="polite">กำลังเตรียมข้อมูล</p>
+  </form>
+  <div id="results" hidden>
+    <section class="card">
+      <h2>ผลการจำลอง <span id="pairTitle"></span></h2>
+      <p id="range" class="muted compact"></p>
+      <dl class="grid metrics">
+        <div><dt>มูลค่าพอร์ตสุทธิ</dt><dd id="equity"></dd></div>
+        <div><dt>กำไร/ขาดทุนเทียบถือบาท</dt><dd id="pnl"></dd></div>
+        <div><dt>ลดจากจุดสูงสุดมากสุด</dt><dd id="drawdown"></dd></div>
+        <div><dt>หลักประกันของสถานะที่เปิด</dt><dd id="marginUsed"></dd></div>
+      </dl>
+      <figure><canvas id="plot" role="img" aria-label="กราฟมูลค่าพอร์ต Forex จำลองเทียบกับการถือเงินบาท"></canvas>
+      <figcaption>เส้นทึบคือมูลค่าพอร์ตหากปิดสถานะตามราคาในแบบจำลอง เส้นประคือถือเงินบาทโดยไม่คิดดอกเบี้ย</figcaption></figure>
+      <p id="holding" class="muted compact"></p>
+    </section>
+    <div class="tables">
+      <section class="card">
+        <h2>คะแนนกลยุทธ์รอบล่าสุด</h2>
+        <p id="strategy" class="muted compact"></p>
+        <div class="scroll"><table><thead><tr><th scope="col">กลยุทธ์</th><th scope="col">คะแนน</th><th scope="col">สถานะ</th></tr></thead><tbody id="ranking"></tbody></table></div>
+      </section>
+      <section class="card">
+        <h2>คำสั่งจำลองล่าสุด</h2>
+        <p id="ledgerStats" class="muted compact"></p>
+        <div class="scroll"><table><thead><tr><th scope="col">วันที่</th><th scope="col">คำสั่ง</th><th scope="col">ราคา</th><th scope="col">ผลสุทธิ (บาท)</th></tr></thead><tbody id="trades"></tbody></table></div>
+      </section>
+    </div>
+  </div>
+  <details class="card">
+    <summary>กฎและสมมติฐานที่ใช้</summary>
+    <ul>
+      <li>MA20 เปิด Long เมื่อราคาสูงกว่าเส้นเฉลี่ย เปิด Short เมื่อราคาต่ำกว่าเส้นเฉลี่ย ส่วน CDC แบบพื้นฐานใช้ EMA 12/26 และโซนเขียว/แดงเพื่อเปลี่ยนทิศ โดยถือทิศเดิมในโซนอื่น</li>
+      <li>โหมดปรับกลยุทธ์ให้คะแนน MA20, CDC และถือบาทจาก 126 จุดราคาก่อนหน้า ใช้ผลตอบแทนสุทธิหักครึ่งหนึ่งของการลดลงจากจุดสูงสุด แล้วทบทวนทุก 21 จุดราคา</li>
+      <li>ใช้สัญญาณวันก่อนหน้า เปิดหรือปิดที่เรทอ้างอิงถัดไป บวกหรือลบครึ่งหนึ่งของ spread ตามฝั่งซื้อขาย ขนาดสถานะตอนเปิดเท่ากับเงินค้ำคูณเลเวอเรจ ผลกำไรขาดทุนแปลงเป็นบาทด้วยเรทของวันนั้น</li>
+      <li>แบบจำลองบังคับปิดเมื่อมูลค่าบัญชีเหลือ 50% หรือน้อยกว่าของหลักประกันที่ใช้ โดยตรวจเฉพาะวันที่มีเรทอ้างอิง ต้นทุนถือข้ามวันเป็นสมมติฐานอัตราเดียวสำหรับ Long และ Short คิดตามวันปฏิทินรวมวันหยุด</li>
+      <li>ข้อมูลรายวันจาก ECB ผ่าน <a href="https://frankfurter.dev/">Frankfurter</a> เป็นเรทอ้างอิงสำหรับฝึก ไม่มีราคา bid/ask จริง รายการทั้งหมดใช้เงินสมมติ</li>
+    </ul>
+  </details>
+</main>
+</body>
+</html>
