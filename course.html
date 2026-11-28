@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>คอร์สค่าเงิน 30 วัน</title>
+<title>คอร์สค่าเงิน 45 วัน</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Layout: sticky day-map rail on the left (30 chips in week rows), lesson sheet on the right; stacks on phones. Shares tokens with index.html. */
+/* Layout: sticky day-map rail on the left (day chips grouped by topic), lesson sheet on the right; stacks on phones. Shares tokens with index.html. */
 :root{
   --bg:#f5f6f8;--card:#fff;--ink:#1c2230;--muted:#5f6b7d;--line:#e2e6ec;
   --accent:#2f5bea;--soft:#eef2ff;--up:#12805c;--down:#c4320a;--warnbg:#fff4e5;--warnfg:#7a4b00;
@@ -117,17 +117,17 @@ section.journal{margin-top:20px;background:var(--card);border:1px solid var(--li
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>คอร์สค่าเงิน 30 วัน</h1>
-      <p>วันละ 30–45 นาที อ่านบทเรียน ทำแบบฝึกหัด แล้วจดค่า USD/THB ลงบันทึกท้ายหน้า · <a href="index.html">เปิดห้องเรียนค่าเงิน (กราฟและสถิติ)</a></p>
+      <h1>คอร์สค่าเงิน 45 วัน</h1>
+      <p>วันละประมาณ 20 นาที อ่าน 7 นาที ทำโจทย์หลัก 10 นาที และสรุปหรือจดค่าเงิน 3 นาที ถ้าแบบฝึกหัดมีหลายข้อ ให้เริ่มจากข้อแรกแล้วเก็บข้อที่เหลือไว้ทบทวน · <a href="index.html">เปิดห้องเรียนค่าเงิน (กราฟและสถิติ)</a></p>
     </div>
     <div class="meter" aria-live="polite">
-      <div class="lbl"><span>ความคืบหน้า</span><span class="num" id="pct">0/30</span></div>
+      <div class="lbl"><span>ความคืบหน้า</span><span class="num" id="pct">0/45</span></div>
       <div class="bar"><i id="barFill"></i></div>
     </div>
   </header>
 
   <div class="layout">
-    <nav class="rail" aria-label="แผนที่ 30 วัน">
+    <nav class="rail" aria-label="แผนที่ 45 วัน">
       <div id="weeks"></div>
       <div class="legend">
         <span><b style="background:var(--donesoft);border-color:var(--done)"></b>เรียนแล้ว</span>
@@ -142,7 +142,7 @@ section.journal{margin-top:20px;background:var(--card);border:1px solid var(--li
     <div class="jhead">
       <div>
         <h2>บันทึกค่าเงิน (FX Journal)</h2>
-        <p class="muted small" style="margin:.2em 0 0">จด USD/THB ทุกวันพร้อมเหตุผลสั้น ๆ ว่าทำไมขยับ ครบ 30 วันแล้วจะเห็นรูปแบบเอง · ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+        <p class="muted small" style="margin:.2em 0 0">จด USD/THB ทุกวันพร้อมเหตุผลสั้น ๆ ว่าทำไมขยับ เมื่อจบคอร์ส 45 วัน ให้ย้อนดูว่ามีรูปแบบอะไรบ้าง · ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
       </div>
       <button class="btn" id="fetchRate" type="button">ดึงอัตราล่าสุด</button>
     </div>
@@ -200,7 +200,7 @@ fin:[
 
 /* ---------- lessons ---------- */
 const D=[];
-const W=["สัปดาห์ 1 · พื้นฐาน","สัปดาห์ 2 · อะไรทำให้ค่าเงินขยับ","สัปดาห์ 3 · ค่าเงินกับการลงทุน","สัปดาห์ 4 · วิเคราะห์และติดตาม","วันที่ 29–30 · สรุปและวางแผน"];
+const W=["สัปดาห์ 1 · พื้นฐาน","สัปดาห์ 2 · อะไรทำให้ค่าเงินขยับ","สัปดาห์ 3 · ค่าเงินกับการลงทุน","สัปดาห์ 4 · วิเคราะห์และติดตาม","วันที่ 29–30 · ทบทวนและวางแผน","วันที่ 31–37 · แลกเงินในชีวิตจริง","วันที่ 38–44 · ลงทุนและจัดการความเสี่ยง","วันที่ 45 · สรุปคอร์ส"];
 function day(w,t,body,ex,key,extra={}){D.push({w,t,body,ex,key,...extra})}
 
 day(0,"อัตราแลกเปลี่ยนคืออะไร",`
@@ -478,15 +478,144 @@ day(3,"วิเคราะห์สถานการณ์จริง",`
 "การวิเคราะห์ที่ดีบอกเหตุผล ไม่ใช่แค่บอกทิศทาง",{tool:"score"});
 
 day(4,"แบบทดสอบรวม",`
-<p>10 ข้อจากทั้งคอร์ส ตอบให้ได้ 8 ข้อขึ้นไป ถ้าพลาดข้อไหน กลับไปอ่านวันนั้นอีกครั้ง จากนั้นเปิดบันทึกค่าเงินทั้ง 30 วัน ดูว่าเห็นรูปแบบอะไรบ้าง</p>`,
+<p>10 ข้อจากบทเรียนพื้นฐาน ตอบให้ได้ 8 ข้อขึ้นไป ถ้าพลาดข้อไหน กลับไปอ่านวันนั้นอีกครั้ง จากนั้นเปิดบันทึกค่าเงินที่มีจนถึงตอนนี้ ดูว่าเห็นรูปแบบอะไรบ้าง</p>`,
 `อ่านบันทึกทั้งหมด เขียน 3 สิ่งที่คุณสังเกตเห็น เช่น บาทขยับแรงสุดวันไหน และเพราะข่าวอะไร`,
 "ความรู้ที่ไม่ได้ทบทวนจะหายไปครึ่งหนึ่งในไม่กี่สัปดาห์",{quiz:"fin"});
 
 day(4,"แผนลงทุนส่วนตัว",`
-<p>วันสุดท้าย เขียนแผนที่ใช้ได้จริง กรอกช่องด้านล่าง (บันทึกอัตโนมัติในเบราว์เซอร์นี้) แล้วกดคัดลอกเก็บไว้ในโน้ตของคุณ</p>
+<p>ร่างแผนเบื้องต้นเพื่อกลับมาทบทวนในวันที่ 44 กรอกช่องด้านล่าง (บันทึกอัตโนมัติในเบราว์เซอร์นี้) แล้วกดคัดลอกเก็บไว้ในโน้ตของคุณ</p>
 <p>ทบทวนแผนนี้ปีละ 1–2 ครั้ง หรือเมื่อชีวิตเปลี่ยน ไม่ใช่ทุกครั้งที่ค่าเงินขยับ</p>`,
-`เมื่อเขียนเสร็จ ให้เลือกการกระทำแรกที่ทำได้ภายใน 7 วัน เช่น เปิดบัญชี เลือกกองทุน หรือตั้ง DCA งวดแรก`,
+`เมื่อเขียนเสร็จ ให้เลือกสิ่งหนึ่งที่จะตรวจสอบก่อนลงมือ เช่น ต้นทุนของช่องทางที่เลือกหรือสัดส่วนป้องกันค่าเงิน`,
 "แผนที่เรียบง่ายและทำตามได้ ดีกว่าแผนสมบูรณ์แบบที่ไม่เคยเริ่ม",{tool:"plan"});
+
+Q.fin45=[
+  [
+    "เรทขาย USD 35.20 และเรทรับซื้อ 34.80 หากแลกกลับทันทีโดยใช้เรทเดิมจะเกิดอะไรขึ้น",
+    [
+      "ได้เงินบาทเพิ่ม",
+      "ได้เงินเท่าเดิม",
+      "ได้เงินลดลง"
+    ],
+    2,
+    "จ่ายที่เรทขาย แต่ตอนแลกกลับได้เรทรับซื้อที่ต่ำกว่า"
+  ],
+  [
+    "ถือ 280 USD ต้นทุนรวม 10,000 บาท มีค่าขายกลับ 50 บาท เรทคุ้มทุนประมาณเท่าไร",
+    [
+      "34.89",
+      "35.89",
+      "36.89"
+    ],
+    1,
+    "นำ 10,050 หารด้วย 280"
+  ],
+  [
+    "สินทรัพย์ขึ้น 8% และ USD/THB ลง 5% ผลตอบแทนเป็นบาทก่อนต้นทุนเท่าไร",
+    [
+      "2.6%",
+      "3.0%",
+      "13.0%"
+    ],
+    0,
+    "คูณ 1.08 กับ 0.95 แล้วลบ 1"
+  ],
+  [
+    "ข้อความ “ป้องกันความเสี่ยงตามดุลยพินิจ” บอกอะไร",
+    [
+      "สัดส่วนที่ป้องกันวันนี้แน่นอน",
+      "ผู้จัดการกองทุนกำหนดสัดส่วนตามกรอบนโยบาย",
+      "ไม่มีความเสี่ยงค่าเงิน"
+    ],
+    1,
+    "ต้องดูข้อมูลเพิ่มเติมเพื่อทราบสัดส่วนที่ทำจริง"
+  ],
+  [
+    "จดว่า USD/THB เพิ่มขึ้น 1% แล้วควรทำอะไรต่อก่อนสรุปสาเหตุ",
+    [
+      "ตรวจเวลา แหล่งข้อมูล และปัจจัยอื่นประกอบ",
+      "สรุปทันทีว่าเกิดจากดอกเบี้ย",
+      "ใช้ข้อมูลวันเดียวทำนายทั้งเดือน"
+    ],
+    0,
+    "การวัดความเปลี่ยนแปลงกับการอธิบายสาเหตุเป็นคนละขั้น"
+  ]
+];
+
+day(5,"เงินสดกับบัตร Travel Card",
+  "<p>การแลกเงินเพื่อจ่ายทริปช่วยกำหนดงบเป็นบาทล่วงหน้า ส่วนการถือเงินแล้วหวังแลกกลับให้ได้บาทเพิ่มเป็นการเก็งกำไร บัตรเติมเงินหลายสกุล เช่น PLANET SCB เป็นช่องทางถือและใช้จ่าย ควรดูเรททั้งสองขา รวมถึงค่ากดเงินหรือค่าบริการที่เกี่ยวข้อง</p>",
+  "<p>สมมติซื้อ USD ที่ 35.20 และขายกลับที่ 34.80 คำนวณเงินที่ได้คืนเมื่อเริ่มจาก 10,000 บาท จากนั้นเขียนว่าเงินก้อนนี้ตั้งใจใช้จ่ายหรือเก็งกำไร</p>",
+  "แลกกลับทันทีจะได้ประมาณ 9,886.36 บาท ก่อนค่าบริการอื่น จุดคุ้มทุนขึ้นกับเรทรับซื้อจริง",{tool:"spread"});
+
+day(5,"เลือกสกุลเงินที่เครื่องรูดบัตร",
+  "<p>เมื่อเครื่องรูดหรือ ATM เสนอให้แปลงยอดเป็นบาท ผู้ให้บริการที่ร้านหรือ ATM อาจใช้อัตราของตนเอง เรียกว่า Dynamic Currency Conversion (DCC) ให้แยกเรทแปลงสกุลออกจากค่าธรรมเนียมที่อาจเรียกเก็บ</p>",
+  "<p>เปรียบเทียบยอด 100 USD ที่คิดด้วยเรทสมมติ 35.20 บาทต่อ USD กับตัวเลือกจ่าย 3,650 บาท คำนวณส่วนต่างก่อนค่าธรรมเนียมอื่น</p>",
+  "ส่วนต่างในตัวอย่างคือ 130 บาท ใช้ยอดสุทธิทั้งสองทางเมื่อเปรียบเทียบ");
+
+day(5,"หาเรทคุ้มทุนของตัวเอง",
+  "<p>ต้นทุนรวมคือเงินบาทที่จ่ายเพื่อได้เงินต่างประเทศ รวมค่าบริการขาซื้อ ถ้ามีค่าบริการขาขายเป็นบาท ให้บวกเข้าไปก่อนหารด้วยจำนวนเงินต่างประเทศที่ถือ เพื่อหาเรทราคารับซื้อที่คุ้มทุน</p>",
+  "<p>คุณจ่ายรวม 10,000 บาทและได้ 280 USD ถ้าแลกกลับต้องเสีย 50 บาท เรทราคารับซื้อต้องเท่าไรจึงจะคุ้มทุน</p>",
+  "(10,000 + 50) ÷ 280 ≈ 35.89 บาทต่อ USD");
+
+day(5,"จัดงบสำหรับรายจ่ายต่างประเทศ",
+  "<p>สำหรับรายจ่ายที่มียอดและวันครบกำหนด เช่น ค่าเรียน ให้เริ่มจากยอดที่ต้องจ่าย สกุลเงิน และวันจ่าย แล้วลองประเมินงบเป็นบาทหลายกรณี การแบ่งแลกช่วยกระจายจังหวะ แต่แต่ละครั้งอาจมีต้นทุน</p>",
+  "<p>ค่าเรียน 2,000 USD ในอีกสามเดือน คำนวณงบที่เรท 34, 35 และ 36 บาทต่อ USD แล้วเลือกเงินเผื่อสำหรับกรณีที่กดดันงบที่สุด</p>",
+  "งบสามกรณีคือ 68,000, 70,000 และ 72,000 บาท ก่อนค่าธรรมเนียม");
+
+day(5,"อ่านใบเสนอราคาให้ครบ",
+  "<p>เวลาเทียบผู้ให้บริการ ให้ใช้ยอดเดียวกัน สกุลเดียวกัน และเปรียบเทียบในเวลาใกล้กัน ดูเงินบาทจ่ายจริง เงินต่างประเทศรับจริง และค่าบริการปลายทางถ้ามี</p>",
+  "<p>ช่องทาง A ขาย USD ที่ 35.10 และเก็บค่าบริการ 120 บาท ช่องทาง B ขายที่ 35.25 และไม่มีค่าบริการ คำนวณยอดจ่ายสำหรับ 500 USD</p>",
+  "A จ่าย 17,670 บาท B จ่าย 17,625 บาท สำหรับยอดนี้ B ถูกกว่า 45 บาท");
+
+day(5,"ตั้งต้นทุนสำหรับการทยอยแลก",
+  "<p>เมื่อต้องการหาเรทเฉลี่ย ให้เอาเงินบาทรวมที่จ่ายหารด้วยเงินต่างประเทศรวมที่ได้ วิธีนี้ใช้ได้แม้แต่ละครั้งแลกไม่เท่ากัน</p>",
+  "<p>ซื้อ 100 USD ที่ 34 บาท และอีก 300 USD ที่ 36 บาท คิดเรทเฉลี่ย โดยสมมติไม่มีค่าธรรมเนียม</p>",
+  "(3,400 + 10,800) ÷ 400 = 35.50 บาทต่อ USD");
+
+day(5,"ทบทวนการแลกเงินจริงด้วยกรณีจำลอง",
+  "<p>ใช้กรณีทริปเพื่อทบทวนต้นทุนขาซื้อ ขาขาย และยอดที่ใช้จริง จดหน่วยกำกับทุกตัวเลขเพื่อป้องกันการสลับบาทกับดอลลาร์</p>",
+  "<p>ซื้อ 200 USD ที่ 35.50 ใช้ไป 150 USD แล้วขายส่วนที่เหลือที่ 34.80 หาต้นทุนสุทธิเป็นบาทของทริป</p>",
+  "จ่าย 7,100 บาท ได้คืน 1,740 บาท ต้นทุนสุทธิ 5,360 บาท");
+
+day(6,"แยกผลตอบแทนสินทรัพย์กับค่าเงิน",
+  "<p>เมื่อลงทุนต่างประเทศ ผลตอบแทนเป็นบาทมาจากทั้งราคาสินทรัพย์และค่าเงิน คูณตัวคูณของผลตอบแทนทั้งสองส่วน แล้วลบ 1</p>",
+  "<p>สินทรัพย์เพิ่ม 8% ในสกุลดอลลาร์ แต่ USD/THB ลด 5% คำนวณผลตอบแทนเป็นบาทก่อนต้นทุน</p>",
+  "1.08 × 0.95 − 1 = 2.6%",{tool:"fxret"});
+
+day(6,"จำลองสามสถานการณ์ของพอร์ต",
+  "<p>สร้างกรณีดี กลาง และกดดัน เพื่อเห็นว่าพอร์ตไวกับค่าเงินเพียงใด ลองตรึงราคาสินทรัพย์ไว้ก่อนเพื่อแยกผลของค่าเงิน</p>",
+  "<p>เงินลงทุนต่างประเทศมูลค่า 50,000 บาท สมมติราคาสินทรัพย์คงที่ ลองให้ค่าเงินต่างประเทศแข็ง 5% คงที่ และอ่อน 5% เทียบบาท</p>",
+  "มูลค่าเป็นบาทคือ 52,500, 50,000 และ 47,500 บาท ก่อนต้นทุน");
+
+day(6,"อ่านนโยบายป้องกันความเสี่ยงของกองทุน",
+  "<p>ในเอกสารกองทุน ให้หาว่ากองทุนมีนโยบายป้องกันค่าเงินเต็มจำนวน บางส่วน ตามดุลยพินิจ หรือไม่ป้องกัน สัดส่วนที่ทำจริงอาจต่างจากกรอบนโยบาย</p>",
+  "<p>เปิดเอกสารกองทุนตัวอย่างหนึ่งกอง จดถ้อยคำเรื่องการป้องกันค่าเงินและวันที่ของเอกสาร ถ้าหาสัดส่วนจริงไม่เจอ ให้จดว่าข้อมูลขาดตรงไหน</p>",
+  "แยกนโยบายที่ประกาศออกจากสัดส่วนที่ทำจริงในช่วงเวลาหนึ่ง");
+
+day(6,"สำรวจความเสี่ยงตามสกุลเงิน",
+  "<p>กองทุนที่ซื้อด้วยเงินบาทก็อาจลงทุนในสินทรัพย์ต่างประเทศ ตารางรายสกุลช่วยให้เห็นการกระจุกตัว โดยดูควบคู่กับส่วนที่ป้องกันค่าเงิน</p>",
+  "<p>สมมติพอร์ต 100,000 บาท มีสินทรัพย์ USD 40,000 บาท และ EUR 20,000 บาทโดยไม่ป้องกันค่าเงิน เขียนสัดส่วนและประมาณผลหาก USD อ่อน 5% ส่วน EUR และสินทรัพย์อื่นคงที่</p>",
+  "สัดส่วน USD 40% และ EUR 20% พอร์ตลดประมาณ 2,000 บาท หรือ 2%");
+
+day(6,"ตั้งเกณฑ์ทบทวนพอร์ตจากผลของค่าเงิน",
+  "<p>สัดส่วนพอร์ตเปลี่ยนได้แม้ไม่ได้ซื้อขาย เกณฑ์ทบทวนอาจอิงเวลา หรืออิงความคลาดเคลื่อนจากสัดส่วนเป้าหมาย</p>",
+  "<p>ตั้งเป้าสินทรัพย์ต่างประเทศ 30% และช่วงเฝ้าดู 25–35% ถ้าสัดส่วนขึ้นไป 36% ให้เขียนสองสิ่งที่จะตรวจสอบก่อนตัดสินใจ</p>",
+  "ตรวจว่าการเปลี่ยนมาจากค่าเงินหรือราคาสินทรัพย์ และตรวจต้นทุนของการปรับพอร์ต");
+
+day(6,"ทบทวนสมุดจดค่าเงิน",
+  "<p>เลือกข้อมูลที่จดไว้จริง แล้วแยกตัวเลขที่สังเกตได้ออกจากคำอธิบายที่ยังต้องพิสูจน์ ตรวจด้วยว่าคุณเทียบข้อมูลจากแหล่งและเวลาที่ใกล้กัน</p>",
+  "<p>เลือก 3 วันที่มีข้อมูล หา USD/THB ที่ขยับมากที่สุดระหว่างสองรายการ แล้วเขียนข้อเท็จจริงหนึ่งข้อกับสมมติฐานหนึ่งข้อ หากยังไม่มีบันทึก ให้ใช้ตัวอย่าง 35.00 → 35.35 → 35.20</p>",
+  "การเคลื่อนไหวครั้งแรกในตัวอย่างคือ +1% เหตุผลที่ค่าเงินขยับยังต้องตรวจจากแหล่งอื่น");
+
+day(6,"ทบทวนแผนส่วนตัวด้วยสถานการณ์จำลอง",
+  "<p>เปิดแผนจากวันที่ 30 แล้วลองใช้กับรายจ่ายที่มีวันครบกำหนดและพอร์ตต่างประเทศที่ผันผวน แยกเป้าหมาย เงินที่ต้องใช้ และเวลาที่มี</p>",
+  "<p>เลือกสถานการณ์หนึ่ง เขียนการตัดสินใจที่ทำได้โดยยังไม่ต้องแลกเงินจริง พร้อมเกณฑ์ที่จะกลับมาทบทวนแผน</p>",
+  "แผนที่ใช้ได้ควรบอกว่าจะทำอะไร เมื่อไร และเพราะอะไร",{tool:"plan"});
+
+day(7,"แบบทดสอบและสรุปคอร์ส 45 วัน",
+  "<p>ตอบแบบทดสอบ 5 ข้อ แล้วกลับไปทบทวนหัวข้อที่ยังสับสน ลองอธิบายวิธีคิดให้ตัวเองฟังโดยใช้ตัวเลขจากแบบฝึกหัด</p>",
+  "<p>เขียนสรุป 3 บรรทัด ได้แก่ วิธีหาราคาคุ้มทุน สิ่งที่ต้องตรวจในพอร์ตต่างประเทศ และนิสัยติดตามค่าเงินหนึ่งอย่างที่จะทำต่อ</p>",
+  "ใช้เรทที่ทำรายการได้จริง แยกผลจากสินทรัพย์กับค่าเงิน และบันทึกเหตุผลที่ตรวจสอบย้อนหลังได้",{quiz:"fin45"});
+const TOTAL_DAYS=D.length;
 
 /* ---------- tools ---------- */
 const TOOLS={
@@ -495,7 +624,7 @@ spread:{t:"เครื่องคิด Spread",h:`<div class="form">
 <label>ราคาขาย (บาท/USD)<input type="number" id="sp_a" value="35.20" step="0.01"></label>
 <label>จำนวนเงิน (บาท)<input type="number" id="sp_m" value="100000" step="1000"></label></div><div class="out" id="sp_o"></div>`,
 run(){const b=+sp_b.value,a=+sp_a.value,m=+sp_m.value;const usd=m/a,back=usd*b,mid=(a+b)/2;
-sp_o.innerHTML=`แลก ${fmt(m,0)} บาท ได้ <b class="num">${fmt(usd)}</b> USD · แลกกลับทันทีได้ <b class="num">${fmt(back)}</b> บาท<br>เสียไป <b class="num">${fmt(m-back)}</b> บาท (${fmt((m-back)/m*100)}%) · spread = <span class="num">${fmt((a-b)/mid*100)}%</span> ของราคากลาง <span class="num">${fmt(mid,3)}</span><br>ดอลลาร์ต้องแข็งขึ้นถึง <b class="num">${fmt(a*a/b,3)}</b> (ราคารับซื้อต้องขึ้นจาก ${fmt(b)} เป็น ${fmt(a)}) คุณจึงจะเท่าทุน`}},
+sp_o.innerHTML=`แลก ${fmt(m,0)} บาท ได้ <b class="num">${fmt(usd)}</b> USD · แลกกลับทันทีได้ <b class="num">${fmt(back)}</b> บาท<br>เสียไป <b class="num">${fmt(m-back)}</b> บาท (${fmt((m-back)/m*100)}%) · spread = <span class="num">${fmt((a-b)/mid*100)}%</span> ของราคากลาง <span class="num">${fmt(mid,3)}</span><br>ราคารับซื้อในอนาคตต้องถึง <b class="num">${fmt(a,3)}</b> บาทต่อ USD จึงจะเท่าทุนก่อนค่าธรรมเนียมอื่น`}},
 cross:{t:"เครื่องคิด Cross rate",h:`<div class="form">
 <label>USD/THB<input type="number" id="cr_ut" value="35.00" step="0.01"></label>
 <label>EUR/USD<input type="number" id="cr_eu" value="1.10" step="0.001"></label>
@@ -553,15 +682,15 @@ let cur=1;
 const done=new Set(S.get('done',[]));
 function saveDone(){S.set('done',[...done])}
 function renderRail(){
-  const groups=[[1,7],[8,14],[15,21],[22,28],[29,30]];
-  weeks.innerHTML=groups.map(([a,b],gi)=>`<div class="wk"><div class="wt">${W[gi]}</div><div class="chips">${
-    Array.from({length:b-a+1},(_,k)=>{const n=a+k,d=D[n-1];return `<button type="button" class="chip${done.has(n)?' done':''}${n===cur?' cur':''}${d.quiz?' rev':''}" data-d="${n}" aria-label="วันที่ ${n}: ${esc(d.t)}${done.has(n)?' (เรียนแล้ว)':''}" title="${esc(d.t)}">${n}</button>`}).join('')}</div></div>`).join('');
-  pct.textContent=`${done.size}/30`;barFill.style.width=(done.size/30*100)+'%';
+  const groups=W.map((_,week)=>D.map((lesson,i)=>lesson.w===week?i+1:0).filter(Boolean));
+  weeks.innerHTML=groups.map((days,gi)=>`<div class="wk"><div class="wt">${W[gi]}</div><div class="chips">${
+    days.map(n=>{const d=D[n-1];return `<button type="button" class="chip${done.has(n)?' done':''}${n===cur?' cur':''}${d.quiz?' rev':''}" data-d="${n}" aria-label="วันที่ ${n}: ${esc(d.t)}${done.has(n)?' (เรียนแล้ว)':''}" title="${esc(d.t)}">${n}</button>`}).join('')}</div></div>`).join('');
+  pct.textContent=`${done.size}/${TOTAL_DAYS}`;barFill.style.width=(done.size/TOTAL_DAYS*100)+'%';
 }
 function quizHTML(id){return `<h3>แบบทดสอบ</h3>`+Q[id].map((q,i)=>`<div class="q" data-q="${i}"><p>${i+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button type="button" class="opt" data-o="${j}">${o}</button>`).join('')}</div><div class="why" hidden></div></div>`).join('')+`<p class="small" id="qscore"></p>`}
 function renderDay(){
   const d=D[cur-1];const tool=d.tool&&TOOLS[d.tool];
-  sheet.innerHTML=`<div class="eyebrow">วันที่ ${cur} · ${W[d.w]}</div><h2 style="margin:.2em 0 .6em">${d.t}</h2>
+  sheet.innerHTML=`<div class="eyebrow">วันที่ ${cur} · ${W[d.w]} · ประมาณ 20 นาที</div><h2 style="margin:.2em 0 .6em">${d.t}</h2>
   <div class="lesson">${d.body}
   ${tool?`<div class="tool"><h4>${tool.t}</h4>${tool.h}</div>`:''}
   ${d.quiz?quizHTML(d.quiz):''}
@@ -570,7 +699,7 @@ function renderDay(){
   <div class="nav">
     <button class="btn" type="button" id="prev" ${cur===1?'disabled':''}>← วันที่ ${cur-1||1}</button>
     <button class="btn ${done.has(cur)?'':'ok'}" type="button" id="mark">${done.has(cur)?'ยกเลิกเครื่องหมายเรียนแล้ว':'เรียนวันนี้จบแล้ว ✓'}</button>
-    <button class="btn" type="button" id="next" ${cur===30?'disabled':''}>วันที่ ${Math.min(cur+1,30)} →</button>
+    <button class="btn" type="button" id="next" ${cur===TOTAL_DAYS?'disabled':''}>วันที่ ${Math.min(cur+1,TOTAL_DAYS)} →</button>
   </div>`;
   if(tool){tool.mount&&tool.mount();const box=sheet.querySelector('.tool');box.addEventListener('input',()=>tool.run());box.addEventListener('change',()=>tool.run());tool.run()}
   if(d.quiz){let right=0,answered=0;sheet.querySelectorAll('.q').forEach(qe=>{const q=Q[d.quiz][+qe.dataset.q];
@@ -580,9 +709,9 @@ function renderDay(){
       qscore.textContent=`ตอบแล้ว ${answered}/${Q[d.quiz].length} · ถูก ${right} ข้อ`;
       if(answered===Q[d.quiz].length){const best=S.get('quiz',{});best[d.quiz]=Math.max(best[d.quiz]||0,right);S.set('quiz',best);qscore.textContent+=` · คะแนนดีที่สุด ${best[d.quiz]}/${Q[d.quiz].length}`}})})}
   prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
-  mark.onclick=()=>{done.has(cur)?done.delete(cur):done.add(cur);saveDone();const was=done.has(cur);renderRail();if(was&&cur<30)go(cur+1);else renderDay()};
+  mark.onclick=()=>{done.has(cur)?done.delete(cur):done.add(cur);saveDone();const was=done.has(cur);renderRail();if(was&&cur<TOTAL_DAYS)go(cur+1);else renderDay()};
 }
-function go(n,scroll=true){cur=Math.min(30,Math.max(1,n));try{history.replaceState(null,'','#day-'+cur)}catch(e){location.hash='day-'+cur}S.set('last',cur);renderRail();renderDay();if(scroll&&window.innerWidth<=820)sheet.scrollIntoView({behavior:'smooth',block:'start'})}
+function go(n,scroll=true){cur=Math.min(TOTAL_DAYS,Math.max(1,n));try{history.replaceState(null,'','#day-'+cur)}catch(e){location.hash='day-'+cur}S.set('last',cur);renderRail();renderDay();if(scroll&&window.innerWidth<=820)sheet.scrollIntoView({behavior:'smooth',block:'start'})}
 weeks.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)go(+b.dataset.d)});
 window.addEventListener('hashchange',()=>{const m=location.hash.match(/day-(\d+)/);if(m&&+m[1]!==cur)go(+m[1],false)});
 
@@ -610,8 +739,8 @@ fetchRate.onclick=async()=>{fetchMsg.hidden=false;fetchMsg.textContent='กำ�
 /* ---------- boot ---------- */
 jDate.value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const m=location.hash.match(/day-(\d+)/);
-cur=m?+m[1]:(S.get('last',0)||Math.min(30,(Math.max(0,...done)||0)+1));
-cur=Math.min(30,Math.max(1,cur));
+cur=m?+m[1]:(S.get('last',0)||Math.min(TOTAL_DAYS,(Math.max(0,...done)||0)+1));
+cur=Math.min(TOTAL_DAYS,Math.max(1,cur));
 renderRail();renderDay();renderJournal();
 </script>
 </body>
